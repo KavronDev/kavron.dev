@@ -1,0 +1,212 @@
+/* ============================================================
+   MOBILE PERFORMANCE — NUCLEAR VERSION
+   Ҳама чизи вазнин дар touch-дастгоҳҳо хомӯш
+   ============================================================ */
+
+@media (pointer: coarse), (max-width: 900px) {
+
+  /* ============================================================
+     1. HEADER — сабаби №1 (sticky + backdrop-filter = КАТАСТРОФА)
+     ============================================================ */
+  .site-header {
+    background: #040711 !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.15) !important;
+    box-shadow: none !important;
+  }
+
+  /* ============================================================
+     2. LIGHT RIBBONS — сабаби №2 (feGaussianBlur = КАТАСТРОФА)
+     ============================================================ */
+  .light-ribbons {
+    display: none !important;
+  }
+
+  /* Ба ҷои ribbons — gradient сабук */
+  .hero-bg {
+    background:
+      radial-gradient(ellipse 70% 55% at 75% 35%, rgba(8, 102, 255, 0.22), transparent 65%),
+      radial-gradient(ellipse 50% 40% at 15% 85%, rgba(22, 140, 255, 0.12), transparent 60%) !important;
+  }
+
+  /* ============================================================
+     3. ҲАМА backdrop-filter — сабаби №3
+     ============================================================ */
+  .main-nav,
+  .lang-btn,
+  .lang-dropdown,
+  .lang-switcher,
+  .mobile-menu,
+  .code-window,
+  .preview-card,
+  .about-card,
+  .service-card,
+  .project-card,
+  .faq-item,
+  .contact-form-card,
+  .contact-side,
+  .contact-link-card,
+  .nav-pill-indicator,
+  .site-footer,
+  .project-modal,
+  .pm-panel {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Ба ҷои blur — solid background */
+  .main-nav {
+    background: rgba(10, 20, 42, 0.95) !important;
+  }
+  .code-window,
+  .about-card,
+  .service-card,
+  .project-card,
+  .faq-item,
+  .contact-form-card,
+  .contact-side {
+    background: linear-gradient(180deg, #0B152A 0%, #060C1A 100%) !important;
+  }
+
+  /* ============================================================
+     4. Blur-глоуҳо (filter: blur 40-70px) — вазнин
+     ============================================================ */
+  .hero-glow-blue,
+  .hero-glow-gold,
+  .footer-glow-blue,
+  .footer-glow-gold,
+  .card-glow-blue,
+  .card-glow-gold,
+  .cta-glow,
+  .about::before,
+  .about::after,
+  .services::before,
+  .services::after,
+  .projects::before,
+  .process::before,
+  .process::after,
+  .contact::before,
+  .contact::after,
+  .faq::before,
+  .faq::after {
+    display: none !important;
+  }
+
+  /* ============================================================
+     5. Box-shadow-ҳои калон (90px, 100px blur) — вазнин
+     ============================================================ */
+  .code-window,
+  .about-card,
+  .service-card,
+  .project-card,
+  .faq-item,
+  .contact-form-card,
+  .contact-side,
+  .btn-primary,
+  .btn-header-cta {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  /* ============================================================
+     6. Ҳама аниматсияҳои доимӣ — ХОМӮШ
+     ============================================================ */
+  .ribbon-path,
+  .ring-1,
+  .ring-2,
+  .ring-3,
+  .card-monogram,
+  .tech-badge,
+  .status-dot,
+  .live-dot,
+  .loader-pulse,
+  .page-loader-pulse,
+  .page-loader-mark svg,
+  .intro-pulse,
+  .hero-glow-blue,
+  .hero-glow-gold,
+  .pv-landscape {
+    animation: none !important;
+  }
+
+  /* ============================================================
+     7. Marquee — ист (ва ё 2 нусха)
+     ============================================================ */
+  .tech-marquee-track {
+    animation-duration: 60s !important; /* 3× оромтар */
+    will-change: auto !important;
+  }
+
+  /* ============================================================
+     8. Code window — hover transform хомӯш
+     ============================================================ */
+  .code-window,
+  .code-window:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  /* ============================================================
+     9. Scroll reveal — ФАВРӢ (бе аниматсия)
+     ============================================================ */
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .scroll-reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  /* ============================================================
+     10. content-visibility — хомӯш (боиси layout jumps)
+     ============================================================ */
+  .about,
+  .services,
+  .projects,
+  .process,
+  .contact,
+  .faq,
+  .site-footer {
+    content-visibility: visible !important;
+    contain-intrinsic-size: none !important;
+  }
+
+  /* ============================================================
+     11. Nav pill — ҳаракат оромтар
+     ============================================================ */
+  .nav-pill-indicator {
+    transition:
+      transform 0.3s ease-out,
+      width 0.3s ease-out !important;
+  }
+
+  /* ============================================================
+     12. Hero visual — содда
+     ============================================================ */
+  .hero-visual .code-window {
+    transform: none !important;
+  }
+
+  /* ============================================================
+     13. Service / project card hover — хомӯш
+     ============================================================ */
+  .service-card:hover,
+  .project-card:hover,
+  .faq-item:hover,
+  .contact-link-card:hover,
+  .highlight-item:hover {
+    transform: none !important;
+  }
+
+  /* ============================================================
+     14. Orbital rings — статикӣ
+     ============================================================ */
+  .orbital-rings {
+    opacity: 0.4;
+  }
+  .ring {
+    animation: none !important;
+  }
+}

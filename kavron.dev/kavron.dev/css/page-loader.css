@@ -1,0 +1,161 @@
+/* ============================================================
+   PAGE LOADER — Premium preloader
+   ============================================================ */
+
+/* Заминаи торик + нури radial (кабуд + тилло) */
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10001;
+  background:
+    radial-gradient(ellipse 60% 50% at 50% 40%, rgba(8, 102, 255, 0.22), transparent 65%),
+    radial-gradient(ellipse 40% 35% at 80% 85%, rgba(198, 167, 123, 0.12), transparent 70%),
+    #040711;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.page-loader.is-hiding {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Контейнери марказӣ */
+.page-loader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  transform: translateY(8px);
+  opacity: 0;
+  animation: plEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s forwards;
+}
+
+@keyframes plEnter {
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ===== LOGO + PULSES ===== */
+.page-loader-mark {
+  position: relative;
+  width: 110px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-loader-mark svg {
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 0 26px rgba(22, 140, 255, 0.85))
+          drop-shadow(0 0 60px rgba(56, 189, 248, 0.35));
+  animation: plLogoPulse 2s ease-in-out infinite;
+}
+
+@keyframes plLogoPulse {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.07); }
+}
+
+/* Ҳалқаҳои пулс */
+.page-loader-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(56, 189, 248, 0.55);
+  animation: plRing 2.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.page-loader-pulse-2 {
+  border-color: rgba(198, 167, 123, 0.45);
+  animation-duration: 2.6s;
+  animation-delay: 0.35s;
+}
+
+@keyframes plRing {
+  0%   { transform: scale(0.72); opacity: 0.95; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+/* ===== BRAND ===== */
+.page-loader-brand {
+  font-family: 'Space Grotesk', 'Manrope', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+  letter-spacing: 0.14em;
+  color: #fff;
+  text-shadow: 0 0 24px rgba(22, 140, 255, 0.4);
+}
+
+.page-loader-brand span {
+  color: #38BDF8;
+}
+
+/* ===== PROGRESS BAR ===== */
+.page-loader-bar {
+  position: relative;
+  width: 260px;
+  height: 2px;
+  background: rgba(56, 189, 248, 0.14);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.page-loader-bar span {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: linear-gradient(90deg, #0866FF 0%, #168CFF 45%, #38BDF8 100%);
+  border-radius: 2px;
+  box-shadow:
+    0 0 16px rgba(56, 189, 248, 0.95),
+    0 0 32px rgba(22, 140, 255, 0.55);
+  animation: plBar 1.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes plBar {
+  0%   { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* ===== SUBTLE TEXT (ихтиёрӣ) ===== */
+.page-loader::after {
+  content: "KAVRON.DEV";
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.32em;
+  color: rgba(167, 180, 204, 0.5);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  .page-loader { display: none !important; }
+  body.page-loading { overflow: auto !important; }
+  .page-loader-mark svg,
+  .page-loader-pulse,
+  .page-loader-bar span,
+  .page-loader-inner {
+    animation: none !important;
+  }
+  .page-loader-inner { opacity: 1; transform: none; }
+  .page-loader-bar span { width: 100%; }
+}
